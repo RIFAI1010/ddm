@@ -1,0 +1,56 @@
+# ============================================================
+# DynamicDifficultyManager - Configuration
+# ============================================================
+
+# Nama world yang digunakan sebagai sumber waktu (biasanya overworld).
+time-world: "world"
+
+# Apakah difficulty diterapkan ke semua world atau hanya time-world.
+# true  = semua world
+# false = hanya time-world
+apply-all-worlds: true
+
+# Interval pengecekan hari dalam tick (20 tick = 1 detik).
+# Nilai lebih rendah = lebih responsif tapi sedikit lebih berat.
+check-interval-ticks: 20
+
+# Daftar tahap difficulty yang akan dirotasi secara berurutan.
+# Setelah tahap terakhir selesai, siklus kembali ke tahap pertama.
+#
+# difficulty: PEACEFUL, EASY, NORMAL, atau HARD
+# days: jumlah hari Minecraft di tahap ini sebelum pindah ke tahap berikutnya
+stages:
+  - difficulty: EASY
+    days: 3
+  - difficulty: NORMAL
+    days: 2
+  - difficulty: HARD
+    days: 1
+
+# Pesan yang dikirim ke semua pemain saat difficulty berubah.
+# Setiap bagian bisa di-enable/disable secara independen.
+# Placeholder: {difficulty}, {days}, {stage}, {total_stages}
+messages:
+  # Pesan chat biasa
+  chat:
+    enabled: false
+    text: "&e[DDM] &fDifficulty changed to &b{difficulty} &ffor &a{days} &fdays! (Stage {stage}/{total_stages})"
+  # Title besar di tengah layar
+  title:
+    enabled: false
+    text: "&b{difficulty}"
+  # Subtitle di bawah title
+  subtitle:
+    enabled: false
+    text: "&fFor {days} days"
+  # Pesan di action bar (di atas hotbar)
+  actionbar:
+    enabled: true
+    # text: "&eDifficulty: &b{difficulty} &7| &aStage {stage}/{total_stages}"
+    text: "&fDifficulty changed to &b{difficulty} &7| &fFor &e{days} &fdays"
+  # Suara saat difficulty berubah (nama sound Minecraft, kosongkan untuk disable)
+  sound:
+    enabled: false
+    name: "entity.ender_dragon.growl"
+    volume: 1.0
+    pitch: 1.0

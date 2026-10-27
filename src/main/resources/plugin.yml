@@ -1,0 +1,17 @@
+name: DynamicDifficultyManager
+version: '${version}'
+main: com.ddm.DDMPlugin
+api-version: '1.21'
+description: Automatically rotates server difficulty based on Minecraft day cycles.
+author: DDM
+
+commands:
+  ddm:
+    description: Show difficulty rotation status
+    usage: /<command>
+    permission: ddm.status
+
+permissions:
+  ddm.status:
+    description: View current difficulty rotation status
+    default: true
