@@ -29,8 +29,8 @@ public final class DifficultyRotationManager {
     }
 
     /**
-     * Dipanggil saat plugin pertama kali enable, agar difficulty
-     * world sesuai tahap saat ini (terutama setelah restart).
+     * Restores the current stage's world difficulty when the plugin is enabled,
+     * including after a server restart.
      */
     public void applyCurrentDifficulty() {
         int idx = data.stageIndex();
@@ -47,8 +47,7 @@ public final class DifficultyRotationManager {
     }
 
     /**
-     * Dipanggil secara berkala oleh scheduler. Cek hari baru, update progres,
-     * dan lakukan rotasi jika diperlukan.
+     * Called by the scheduler to track new days and advance rotation stages.
      */
     public void tick() {
         long newDays = dayTracker.pollAndReturnNewDays();
@@ -76,8 +75,8 @@ public final class DifficultyRotationManager {
             RotationConfig.Stage current = stages.get(data.stageIndex());
             setDifficultyToWorlds(current.difficulty());
             broadcastChange(current);
-            // logger.info("Difficulty berubah ke " + current.difficulty().name()
-            //         + " (Tahap " + (data.stageIndex() + 1) + "/" + stages.size() + ")");
+            // logger.info("Difficulty changed to " + current.difficulty().name()
+            //         + " (Stage " + (data.stageIndex() + 1) + "/" + stages.size() + ")");
         }
     }
 

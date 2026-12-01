@@ -15,13 +15,11 @@ public final class DayTracker {
     }
 
     /**
-     * Mengecek apakah hari sudah berganti sejak terakhir kali diperiksa.
-     * Mengembalikan jumlah hari baru yang perlu diproses (bisa > 1 jika waktu
-     * melompat, misalnya karena tidur atau /time set ke depan).
+     * Returns the number of new days since the last check, including multiple
+     * days skipped by sleeping or moving time forward with /time set.
      * <p>
-     * Jika waktu mundur (misalnya /time set ke masa lalu), lastProcessedDay
-     * di-update ke currentDay tanpa menambah progres agar tidak double-count
-     * saat waktu maju kembali.
+     * When time moves backward, resets lastProcessedDay to currentDay without
+     * advancing progress, so the backward jump itself adds no days.
      */
     public long pollAndReturnNewDays() {
         long currentDay = world.getFullTime() / TICKS_PER_DAY;

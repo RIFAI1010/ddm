@@ -2,23 +2,23 @@
 # DynamicDifficultyManager - Configuration
 # ============================================================
 
-# Nama world yang digunakan sebagai sumber waktu (biasanya overworld).
+# World used as the time source (usually the overworld).
 time-world: "world"
 
-# Apakah difficulty diterapkan ke semua world atau hanya time-world.
-# true  = semua world
-# false = hanya time-world
+# Whether difficulty applies to all worlds or only time-world.
+# true  = all worlds
+# false = only time-world
 apply-all-worlds: true
 
-# Interval pengecekan hari dalam tick (20 tick = 1 detik).
-# Nilai lebih rendah = lebih responsif tapi sedikit lebih berat.
+# Day check interval in ticks (20 ticks = 1 second).
+# Lower values respond faster but add slightly more processing overhead.
 check-interval-ticks: 20
 
-# Daftar tahap difficulty yang akan dirotasi secara berurutan.
-# Setelah tahap terakhir selesai, siklus kembali ke tahap pertama.
+# Difficulty stages applied in order.
+# The cycle returns to the first stage after the last stage ends.
 #
-# difficulty: PEACEFUL, EASY, NORMAL, atau HARD
-# days: jumlah hari Minecraft di tahap ini sebelum pindah ke tahap berikutnya
+# difficulty: PEACEFUL, EASY, NORMAL, or HARD
+# days: Minecraft days in this stage before advancing to the next stage
 stages:
   - difficulty: EASY
     days: 3
@@ -27,28 +27,28 @@ stages:
   - difficulty: HARD
     days: 1
 
-# Pesan yang dikirim ke semua pemain saat difficulty berubah.
-# Setiap bagian bisa di-enable/disable secara independen.
+# Messages sent to all players when the difficulty changes.
+# Each section can be enabled or disabled independently.
 # Placeholder: {difficulty}, {days}, {stage}, {total_stages}
 messages:
-  # Pesan chat biasa
+  # Regular chat message
   chat:
     enabled: false
     text: "&e[DDM] &fDifficulty changed to &b{difficulty} &ffor &a{days} &fdays! (Stage {stage}/{total_stages})"
-  # Title besar di tengah layar
+  # Large title in the center of the screen
   title:
     enabled: false
     text: "&b{difficulty}"
-  # Subtitle di bawah title
+  # Subtitle below the title
   subtitle:
     enabled: false
     text: "&fFor {days} days"
-  # Pesan di action bar (di atas hotbar)
+  # Action bar message (above the hotbar)
   actionbar:
     enabled: true
     # text: "&eDifficulty: &b{difficulty} &7| &aStage {stage}/{total_stages}"
     text: "&fDifficulty changed to &b{difficulty} &7| &fFor &e{days} &fdays"
-  # Suara saat difficulty berubah (nama sound Minecraft, kosongkan untuk disable)
+  # Sound played when difficulty changes (Minecraft sound name; leave empty to disable)
   sound:
     enabled: false
     name: "entity.ender_dragon.growl"
