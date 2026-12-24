@@ -4,14 +4,14 @@
 
 ## Local build
 
-Use JDK 21 from the `ddm` root with access to Maven Central, the Paper repository, and the Gradle distribution:
+Use JDK 25 from the `ddm` root with access to Maven Central, the Paper repository, and the Gradle distribution:
 
 ```powershell
 rtk proxy .\gradlew.bat build --no-daemon
 rtk proxy .\gradlew.bat test --no-daemon
 ```
 
-Unix uses `rtk proxy ./gradlew build --no-daemon` and `rtk proxy ./gradlew test --no-daemon`. RTK follows the original workspace instructions; outside that requirement, invoke the Gradle wrapper directly. The wrapper version is 8.10.2. The artifact is `build/libs/DynamicDifficultyManager-1.0.0.jar`, based on [settings.gradle.kts](../settings.gradle.kts) and [build.gradle.kts](../build.gradle.kts). Paper API 1.21.1-R0.1-SNAPSHOT is compile-only. `processResources` expands `${version}` in `plugin.yml` to project version `1.0.0`; there is no shading.
+Unix uses `rtk proxy ./gradlew build --no-daemon` and `rtk proxy ./gradlew test --no-daemon`. RTK follows the original workspace instructions; outside that requirement, invoke the Gradle wrapper directly. The wrapper version is 9.2.1. The artifact is `build/libs/DynamicDifficultyManager-2.0.0.jar`, based on [settings.gradle.kts](../settings.gradle.kts) and [build.gradle.kts](../build.gradle.kts). Paper API 26.4.build.60-alpha is compile-only. `processResources` expands `${version}` in `plugin.yml` to project version `2.0.0`; there is no shading.
 
 No test sources/framework, CI, signing, publishing, or release workflow was found. The Java plugin still provides a test task; `NO-SOURCE` is not a passed test case. Recorded results are in VALIDATION. Suggested manual release steps: update the Gradle version value, build, inspect processed metadata, test on server data/world copies, and distribute the JAR. This is not a discovered official automated process.
 

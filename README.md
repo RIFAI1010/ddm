@@ -2,11 +2,11 @@
 
 A Paper plugin that automatically changes difficulty as Minecraft days pass. The default cycle is **EASY for 3 days → NORMAL for 2 days → HARD for 1 day**, then repeats. Progress is saved so the cycle can continue after a restart.
 
-Build target: **Paper API 1.21.1 and Java 21**. See [validation notes](docs/VALIDATION.md) for compatibility and testing limits. [Original Indonesian documentation](docs-id/README.md).
+Build target: **Paper API 26.4 and Java 25**. See [validation notes](docs/VALIDATION.md) for compatibility and testing limits. [Original Indonesian documentation](docs-id/README.md).
 
 ## Minecraft server setup
 
-1. Build the plugin using the steps below, stop the server, and copy `build/libs/DynamicDifficultyManager-1.0.0.jar` to `plugins/`.
+1. Build the plugin using the steps below, stop the server, and copy `build/libs/DynamicDifficultyManager-2.0.0.jar` to `plugins/`.
 2. Prepare `plugins/DynamicDifficultyManager/config.yml` from the [default configuration](src/main/resources/config.yml), then adjust these settings.
 3. Start the server and look for `DynamicDifficultyManager aktif!`. The plugin immediately applies the active stage's difficulty.
 
@@ -23,7 +23,7 @@ Days are based on Minecraft time in the source world, not calendar days. See the
 
 ## Local development setup
 
-Install **JDK 21**, clone the repository, and build from its root. The Gradle wrapper is included; no separate Gradle installation is needed.
+Install **JDK 25**, clone the repository, and build from its root. The Gradle wrapper is included; no separate Gradle installation is needed.
 
 ```powershell
 git clone https://github.com/RIFAI1010/ddm.git
@@ -33,7 +33,7 @@ cd ddm
 
 On Linux/macOS, use `./gradlew build --no-daemon`. If your workspace requires RTK, prefix commands with `rtk proxy`.
 
-Output: `build/libs/DynamicDifficultyManager-1.0.0.jar`. Use a test server and world when trying time or difficulty changes. The build includes the test task, but no automated test cases are present.
+Output: `build/libs/DynamicDifficultyManager-2.0.0.jar`. Use a test server and world when trying time or difficulty changes. The build includes the test task, but no automated test cases are present.
 
 ## Detailed documentation
 

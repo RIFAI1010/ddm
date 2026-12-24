@@ -13,7 +13,7 @@ DDM rotates difficulty using fullTime days from one world. Inspect current code 
 | Lifecycle/scheduler | `DDMPlugin.onEnable/scheduleWorldWait/startPlugin/onDisable` |
 | Build/version | `build.gradle.kts`, `settings.gradle.kts`, wrapper, resource processing |
 
-From the root: `rtk proxy .\gradlew.bat build --no-daemon`, then `rtk proxy .\gradlew.bat test --no-daemon` if tests have been added. Use RTK where required by the workspace; otherwise use the wrapper directly. Check actual results in VALIDATION. Java 21, Gradle 8.10.2, Paper API 1.21.1 are build targets, not evidence of a tested runtime support range.
+From the root: `rtk proxy .\gradlew.bat build --no-daemon`, then `rtk proxy .\gradlew.bat test --no-daemon` if tests have been added. Use RTK where required by the workspace; otherwise use the wrapper directly. Check actual results in VALIDATION. Java 25, Gradle 9.2.1, Paper API 26.4 are build targets, not evidence of a tested runtime support range.
 
 Preserve the immutable configuration snapshot and separation between tracking, rotation, and persistence. FullTime is not wall-clock time. Stored stage indices are zero-based; display indices are one-based. The world must exist before the status executor and tickTask are active. YAML writes are synchronous, with no migration or atomic transaction. There is no world-load listener for immediate reapplication. Synchronous Bukkit scheduling does not establish Folia support.
 

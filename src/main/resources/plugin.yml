@@ -1,7 +1,7 @@
 name: DynamicDifficultyManager
 version: '${version}'
 main: com.ddm.DDMPlugin
-api-version: '1.21'
+api-version: '26.4'
 description: Automatically rotates server difficulty based on Minecraft day cycles.
 author: DDM
 

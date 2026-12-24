@@ -1,5 +1,9 @@
 # DDM validation and findings
 
+## 2.0.0, 2026-12-24
+
+Clean build passed with Java 25, Gradle 9.2.1 and Paper API `26.4.build.60-alpha`. No automated tests ran (`test NO-SOURCE`). Verified the packaged version and `api-version: 26.4`. No live Paper test.
+
 [Index](../README.md) · [Development](DEVELOPMENT.md) · [Operations](OPERATIONS.md)
 
 The following results are translated from the existing documentation and record checks on **26 October 2026**. Translation does not rerun these tests.

@@ -4,7 +4,7 @@
 
 ## First installation
 
-1. Prepare Java 21 and a Paper test server targeting 1.21.1. The [build](DEVELOPMENT.md) produces `build/libs/DynamicDifficultyManager-1.0.0.jar`.
+1. Prepare Java 25 and a Paper test server targeting 26.4. The [build](DEVELOPMENT.md) produces `build/libs/DynamicDifficultyManager-2.0.0.jar`.
 2. Stop the server, copy the JAR to `plugins/`, and avoid duplicate versions.
 3. To prepare before first enable, create `plugins/DynamicDifficultyManager/` and copy the [configuration resource](../src/main/resources/config.yml) as `config.yml`. Match `time-world` and decide whether all worlds should be affected.
 4. Start the server, check the activation log and applied difficulty, then run `/ddm`.
